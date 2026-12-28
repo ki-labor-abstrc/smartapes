@@ -1,0 +1,42 @@
+---
+import profunding from "../assets/brand/profunding.svg";
+import robik from "../assets/brand/robik.svg";
+import thincrs from "../assets/brand/thincrs.svg";
+import vamos from "../assets/brand/vamos.svg";
+
+const brands = [
+  { logo: thincrs, name: "Thincrs" },
+  { logo: vamos, name: "Vamos" },
+  { logo: robik, name: "Robik" },
+  { logo: profunding, name: "Profunding" },
+];
+---
+
+<section
+  id="collaborators"
+  class="flex flex-col items-center justify-center gap-10 px-5 py-16 md:min-h-svh"
+>
+  <h2
+    data-words
+    aria-label="Collaborators"
+    class="flex overflow-hidden font-display text-[clamp(2.5rem,11vw,8rem)] leading-tight font-bold tracking-tight text-neutral-200 uppercase"
+  >
+    {[..."Collaborators"].map((letter) => <span data-word aria-hidden="true">{letter}</span>)}
+  </h2>
+  <ul class="grid w-full max-w-3xl grid-cols-2 place-items-center gap-10 md:gap-20">
+    {
+      brands.map(({ logo, name }) => (
+        <li>
+          <img
+            src={logo.src}
+            alt={name}
+            width={logo.width}
+            height={logo.height}
+            loading="lazy"
+            class="w-24 transition-transform duration-300 hover:scale-110 hover:-rotate-2 md:w-40"
+          />
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,49 @@
+---
+/** The story, laid out as a comic page. Column widths follow the drawings, so none is cropped. */
+import Panel from "./Panel.astro";
+---
+
+<section
+  data-comic
+  aria-label="Our story"
+  class="relative grid gap-(--gutter) overflow-x-clip p-4 pt-20 [--gutter:0.5rem] md:px-16 md:pt-28 md:pb-8 md:[--gutter:0.75rem]"
+>
+  <Panel scene={0} />
+  <div class="grid grid-cols-[1280fr_620fr_620fr] items-start gap-(--gutter)">
+    <Panel scene={1} width="half" />
+    <Panel scene={2} width="quarter" />
+    <Panel scene={3} width="quarter" />
+  </div>
+  <Panel scene={4} />
+  <Panel scene={5} />
+  <Panel scene={6} />
+  <div class="grid grid-cols-[1289fr_1280fr] items-start gap-(--gutter)">
+    <Panel scene={7} width="half" />
+    <Panel scene={8} width="half" />
+  </div>
+  <Panel scene={9} />
+  <!-- The right column is sized so that its two panels end level with the tall one. -->
+  <div
+    class="grid grid-cols-[1fr_calc((100%-1.736*var(--gutter))/1.979)] items-start gap-(--gutter)"
+  >
+    <Panel scene={10} width="half" />
+    <div class="grid gap-(--gutter)">
+      <Panel scene={11} width="half" />
+      <Panel scene={12} width="half" />
+    </div>
+  </div>
+  <div class="grid grid-cols-[1284fr_1280fr] items-start gap-(--gutter)">
+    <Panel scene={13} width="half" />
+    <Panel scene={14} width="half" />
+  </div>
+  <Panel scene={15} />
+  <Panel scene={16} />
+  <Panel scene={17} />
+  <Panel scene={18} />
+  <div class="grid grid-cols-2 items-start gap-(--gutter)">
+    <Panel scene={19} width="half" />
+    <Panel scene={20} width="half" />
+  </div>
+  <Panel scene={21} />
+  <Panel scene={22} />
+</section>

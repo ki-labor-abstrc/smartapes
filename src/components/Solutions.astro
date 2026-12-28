@@ -1,0 +1,72 @@
+---
+import { solutions } from "../data/solutions.ts";
+---
+
+<section id="solutions" data-solutions aria-labelledby="solutions-title" class="py-16 md:py-24">
+  <h2 id="solutions-title" class="sr-only">AI solutions</h2>
+  <ul
+    data-track
+    tabindex="0"
+    aria-label="Solution cards"
+    class="flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 py-3 [scrollbar-width:none] motion-safe:scroll-smooth md:scroll-px-16 md:gap-6 md:px-16"
+  >
+    {
+      solutions.map(({ title, body }) => (
+        <li class="flex w-[85%] shrink-0 snap-start md:w-[calc(50%-0.75rem)]">
+          <article class="flex min-h-[55vh] w-full flex-col justify-center rounded-lg border-x-3 border-spark bg-black p-8 text-white transition-transform duration-300 hover:-translate-y-1.5 md:p-10">
+            <h3 class="mb-7 text-3xl leading-[1.1] font-black lg:text-[2.6rem]">{title}</h3>
+            <p class="leading-relaxed lg:text-lg">{body}</p>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-6 flex items-center justify-center gap-3 md:gap-6">
+    {
+      [
+        { label: "Previous solution", path: "M34 20 C 25 18, 15 22, 6 20 M18 8 C 14 13, 10 17, 5 20 C 11 23, 15 27, 18 33" },
+        { label: "Next solution", path: "M6 20 C 15 22, 25 18, 34 20 M22 8 C 26 13, 30 17, 35 20 C 29 23, 25 27, 22 33" },
+      ].map(({ label, path }, i) => (
+        <button
+          type="button"
+          data-step
+          aria-label={label}
+          class:list={[
+            "ink-button size-12 cursor-pointer rounded-full border-2 border-black p-2",
+            i === 1 && "order-1",
+          ]}
+        >
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d={path} fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+        </button>
+      ))
+    }
+    <div class="flex">
+      {
+        solutions.map(({ title }) => (
+          <button
+            type="button"
+            data-dot
+            aria-label={title}
+            class="group/dot grid size-7 cursor-pointer place-items-center"
+          >
+            <span class="size-3 rounded-full border-2 border-black transition group-hover/dot:scale-125 group-aria-[current=true]/dot:bg-spark" />
+          </button>
+        ))
+      }
+      <button
+        type="button"
+        data-autoplay
+        aria-label="Pause automatic slides"
+        class="group/play grid size-7 cursor-pointer place-items-center transition hover:scale-125 motion-reduce:hidden"
+      >
+        <svg viewBox="0 0 12 12" aria-hidden="true" class="size-3">
+          <path d="M1 0h3v12H1zM8 0h3v12H8z" class="group-data-paused/play:hidden"></path>
+          <path d="M1 0l10 6-10 6z" class="hidden group-data-paused/play:block"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>

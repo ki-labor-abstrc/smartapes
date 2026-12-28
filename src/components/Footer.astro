@@ -1,0 +1,71 @@
+---
+import facebook from "../assets/brand/facebook.svg";
+import instagram from "../assets/brand/instagram.svg";
+import linkedin from "../assets/brand/linkedin.svg";
+import mascot from "../assets/brand/mascot-dim.svg";
+
+const networks = [
+  { icon: facebook, name: "Facebook" },
+  { icon: instagram, name: "Instagram" },
+  { icon: linkedin, name: "LinkedIn" },
+];
+const headline = [
+  { words: ["A", "better", "life", "and"], class: "" },
+  { words: ["Human", "unity"], class: "text-spark" },
+];
+---
+
+<footer
+  id="contact"
+  class="grid items-center gap-8 bg-black px-6 py-12 text-white md:grid-cols-[2fr_1fr] md:px-24 md:py-20"
+>
+  <div class="grid justify-items-start gap-6 text-lg font-bold md:text-2xl">
+    <p class="font-black">
+      Partnering on impactful technological ventures{" "}
+      <span class="text-spark">that drive the development</span>{" "}
+      of individual and collective awareness for
+    </p>
+    <p
+      data-words
+      class="font-display text-5xl leading-[1.15] font-bold uppercase md:text-[clamp(3.5rem,6.6vw,6rem)]"
+    >
+      {
+        headline.map(({ words, class: color }) => (
+          <span class:list={["block", color]}>
+            {words.map((word) => (
+              <>
+                <span class="inline-block overflow-hidden align-top">
+                  <span data-word class="inline-block">
+                    {word}
+                  </span>
+                </span>{" "}
+              </>
+            ))}
+          </span>
+        ))
+      }
+    </p>
+    <a
+      href="mailto:hola@smartape.ai"
+      class="ink-button rounded-lg border-2 border-spark px-6 py-3 text-spark"
+    >
+      hola@smartape.ai
+    </a>
+    <div class="flex gap-10">
+      {
+        networks.map(({ icon, name }) => (
+          <img src={icon.src} alt={name} width={icon.width} height={icon.height} class="w-8" />
+        ))
+      }
+    </div>
+    <p class="text-base">SmartApe. All rights reserved. © 2023.</p>
+  </div>
+  <img
+    src={mascot.src}
+    alt=""
+    width={mascot.width}
+    height={mascot.height}
+    loading="lazy"
+    class="order-first w-2/3 justify-self-center md:order-last md:w-full"
+  />
+</footer>

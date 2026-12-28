@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "@fontsource-variable/montserrat/wght.css";
+@import "@fontsource-variable/oswald/wght.css";
+
+@theme {
+  --color-spark: #ffc843;
+  --font-sans: "Montserrat Variable", sans-serif;
+  --font-display: "Oswald Variable", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-spark);
+    outline-offset: 4px;
+  }
+}
+
+/* A pen stroke that draws itself under the link. */
+@utility ink-link {
+  position: relative;
+
+  & svg {
+    position: absolute;
+    inset: auto 0 -0.6rem;
+    width: 100%;
+    height: 0.6rem;
+    fill: none;
+    stroke: var(--color-spark);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  &:hover svg,
+  &:focus-visible svg {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Ink floods the button from the left, with a slanted brush edge. */
+@utility ink-button {
+  background: linear-gradient(105deg, var(--color-spark) 50%, transparent 50.5%) 100% 0 / 220% 100%
+    no-repeat;
+  transition:
+    background-position 0.45s cubic-bezier(0.6, 0, 0.2, 1),
+    color 0.3s,
+    transform 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    background-position: 0 0;
+    color: #000;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}

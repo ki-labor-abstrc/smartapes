@@ -1,0 +1,96 @@
+---
+import { getImage } from "astro:assets";
+import Comic from "../components/Comic.astro";
+import Collaborators from "../components/Collaborators.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Solutions from "../components/Solutions.astro";
+import { panelImage } from "../data/images.ts";
+import { solutions } from "../data/solutions.ts";
+import "../styles/global.css";
+
+const title = "SmartApe | AI Agents, RAG and MCP Integrations";
+const description =
+  "SmartApe builds AI agents, RAG, MCP integrations and LangGraph workflows that work with your own data and systems. Technology for a better life and human unity.";
+const url = new URL("/", Astro.site).href;
+
+const cover = await getImage({
+  src: panelImage("16-realization"),
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpeg",
+});
+const coverUrl = new URL(cover.src, url).href;
+
+const organization = `${url}#organization`;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organization,
+      name: "SmartApe",
+      url,
+      logo: new URL("/favicon.png", url).href,
+      email: "hola@smartape.ai",
+      description,
+      makesOffer: solutions.map(({ title: name, body }) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name, description: body },
+      })),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${url}#website`,
+      name: "SmartApe",
+      url,
+      inLanguage: "en",
+      publisher: { "@id": organization },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SmartApe" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={coverUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Comic drawing of an ape whose eyes light up" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="font-sans">
+    <Header />
+    <main>
+      <h1 class="sr-only">SmartApe: AI agents, RAG and MCP integrations</h1>
+      <Comic />
+      <Solutions />
+      <Collaborators />
+    </main>
+    <Footer />
+    <script>
+      import { startCarousel } from "../scripts/carousel.ts";
+      import { startMotion } from "../scripts/motion.ts";
+
+      document.querySelectorAll<HTMLElement>("[data-solutions]").forEach(startCarousel);
+      startMotion();
+    </script>
+  </body>
+</html>

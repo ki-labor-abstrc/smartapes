@@ -1,0 +1,6 @@
+[fmt]
+printWidth = 100
+ignorePatterns = ["Archivo/", "img/", ".atl/", "*.svg"]
+
+[lint]
+ignorePatterns = ["Archivo/", "img/"]

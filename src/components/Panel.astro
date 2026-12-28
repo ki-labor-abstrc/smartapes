@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import { panelImage } from "../data/images.ts";
+import { story } from "../data/story.ts";
+
+interface Props {
+  /** Position in the story. */
+  scene: number;
+  /** Share of the viewport the panel takes, to pick the right image size. */
+  width?: "full" | "half" | "quarter";
+}
+
+const { scene, width = "full" } = Astro.props;
+const { file, alt, merged = false } = story[scene]!;
+const image = panelImage(file);
+---
+
+<figure
+  data-panel={scene}
+  class:list={["group/panel relative", merged && "in-data-alive:hidden"]}
+  style={{ aspectRatio: `${image.width} / ${image.height}` }}
+>
+  <Image
+    src={image}
+    alt={alt}
+    widths={[480, 800, 1200, 1800].filter((w) => w <= image.width)}
+    sizes={{ full: "92vw", half: "46vw", quarter: "23vw" }[width]}
+    quality={65}
+    loading={scene === 0 ? "eager" : "lazy"}
+    fetchpriority={scene === 0 ? "high" : "auto"}
+    class="size-full border-2 border-black group-data-live/panel:opacity-0"
+  />
+  {
+    !merged && (
+      <canvas
+        width="0"
+        height="0"
+        aria-hidden="true"
+        class="pointer-events-none absolute max-w-none"
+      />
+    )
+  }
+</figure>
